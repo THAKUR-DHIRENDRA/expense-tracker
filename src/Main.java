@@ -9,6 +9,9 @@ public class Main
     public static void main(String[] args)
     {
         ExpenseDAO obj=new ExpenseDAO();
+
+
+
 //        try
 //        {
 //            obj.addExpense(new BigDecimal("600"),"CAP", LocalDate.now(),4);
@@ -18,6 +21,9 @@ public class Main
 //        {
 //            System.out.println("this is the error "+e);
 //        }
+
+
+
         List<Expense> list;
         try
         {
@@ -28,6 +34,17 @@ public class Main
         {
             System.out.println("error in get all expenses method"+e);
         }
+
+
+
+
+//        boolean result=obj.deleteExpense(6);
+//        if(result)
+//        {
+//            System.out.println("Expense deleted successfully");
+//        }
+//        else
+//            System.out.println("Error occurred while deleting expense");
 
 
     }

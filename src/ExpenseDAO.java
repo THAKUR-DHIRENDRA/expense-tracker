@@ -55,4 +55,21 @@ public class ExpenseDAO
             System.out.println("id->"+e.getId()+" Amount->"+e.getAmount()+" Description->"+e.getDescription()+" Date->"+e.getDate()+" Category name->"+e.getCategory());
         }
     }
+
+    public Boolean deleteExpense(int id)
+    {
+        String sql="DELETE FROM expenses WHERE id=?";
+        try(Connection con=DBConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement(sql);)
+        {
+            ps.setInt(1,id);
+            int rows=ps.executeUpdate();
+            return rows>0;
+        }
+        catch(Exception e)
+        {
+            System.out.println("Error in delete Expense function"+e);
+        }
+        return false;
+    }
 }
