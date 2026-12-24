@@ -3,6 +3,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class Main
 {
@@ -48,20 +49,26 @@ public class Main
 
 
 
-        try
-        {
-            obj.addCategory("Miscellaneous");
-            List<Categories> lst= obj.getAllCategories();
-            obj.categoryPrinter(lst);
+//        try
+//        {
+//            obj.addCategory("Miscellaneous");
+//            List<Categories> lst= obj.getAllCategories();
+//            obj.categoryPrinter(lst);
+//        }
+//        catch (SQLException e)
+//        {
+//            System.out.println("Error occurred in get all categories section"+e);
+//        }
+
+
+
+        try {
+            obj.updateExpense(new BigDecimal("1000"),"JEANS",LocalDate.now(),5,2);
         }
-        catch (SQLException e)
+        catch (Exception e)
         {
-            System.out.println("Error occurred in get all categories section"+e);
+            System.out.println("Failed in main method while calling updateexpense funtion "+e);
         }
-
-
-
-
 
 
 

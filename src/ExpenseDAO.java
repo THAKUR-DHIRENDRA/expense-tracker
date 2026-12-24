@@ -123,4 +123,31 @@ public class ExpenseDAO
             ps.executeUpdate();
         }
     }
+
+
+
+    public void updateExpense(BigDecimal amount,String description,LocalDate date,int category_id,int id) throws SQLException
+    {
+        String sql="UPDATE expenses SET amount=?,description=?,expense_date=?,category_id=? " +
+                "WHERE id=?";
+        try(Connection con=DBConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement(sql);)
+        {
+            ps.setBigDecimal(1,amount);
+            ps.setString(2,description);
+            ps.setDate(3, Date.valueOf(date));
+            ps.setInt(4,category_id);
+            ps.setInt(5,id);
+
+            ps.executeUpdate();
+        }
+        catch(SQLException e)
+        {
+            System.out.println("Error in updating expenses "+e);
+        }
+    }
+
+
+
+
 }
