@@ -50,6 +50,7 @@ public class Main
 
         try
         {
+            obj.addCategory("Miscellaneous");
             List<Categories> lst= obj.getAllCategories();
             obj.categoryPrinter(lst);
         }
@@ -57,6 +58,11 @@ public class Main
         {
             System.out.println("Error occurred in get all categories section"+e);
         }
+
+
+
+
+
 
 
 

@@ -110,4 +110,17 @@ public class ExpenseDAO
         }
         return list;
     }
+
+
+
+    public void addCategory(String name) throws SQLException
+    {
+        String sql="INSERT INTO categories (name) VALUES (?)";
+        try(Connection con=DBConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement(sql);)
+        {
+            ps.setString(1,name);
+            ps.executeUpdate();
+        }
+    }
 }
