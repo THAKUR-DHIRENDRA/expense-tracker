@@ -1,5 +1,6 @@
 import java.math.BigDecimal;
 import java.sql.*;
+import java.text.Bidi;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -145,6 +146,35 @@ public class ExpenseDAO
         {
             System.out.println("Error in updating expenses "+e);
         }
+    }
+
+
+    public List<Expense> getExpensesByCategory(int category_id) throws SQLException
+    {
+        String sql="SELECT e.amount,e.description,e.expense_date,c.name " +
+                "FROM Expenses e " +
+                "JOIN Categories c " +
+                "ON e.category_id=c.id " +
+                "WHERE e.category_id=?";
+        List<Expense> list=new ArrayList<>();
+
+        try(Connection con=DBConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement(sql);)
+        {
+            ps.setInt(1,category_id);
+            ResultSet rs=ps.executeQuery();
+
+
+            while(rs.next())
+            {
+                BigDecimal amount=rs.getBigDecimal("amount");
+                String description=rs.getString("description");
+                String name=rs.getString("name");
+                LocalDate date=rs.getDate("expense_date").toLocalDate();
+                list.add(new Expense(category_id,amount,description,date,name));
+            }
+        }
+        return list;
     }
 
 

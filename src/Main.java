@@ -15,7 +15,7 @@ public class Main
 
 //        try
 //        {
-//            obj.addExpense(new BigDecimal("600"),"CAP", LocalDate.now(),4);
+//            obj.addExpense(new BigDecimal("2000"),"earbuds", LocalDate.now(),4);
 //            System.out.println("Expense added successfully");
 //        }
 //        catch (SQLException e)
@@ -62,15 +62,26 @@ public class Main
 
 
 
+//        try {
+//            obj.updateExpense(new BigDecimal("1000"),"JEANS",LocalDate.now(),5,2);
+//        }
+//        catch (Exception e)
+//        {
+//            System.out.println("Failed in main method while calling updateexpense funtion "+e);
+//        }
+
+
+
+
+        List<Expense> lst;
         try {
-            obj.updateExpense(new BigDecimal("1000"),"JEANS",LocalDate.now(),5,2);
+            lst=obj.getExpensesByCategory(4);
+            obj.expensePrinter(lst);
         }
-        catch (Exception e)
+        catch (SQLException e)
         {
-            System.out.println("Failed in main method while calling updateexpense funtion "+e);
+            System.out.println("Error in main funcion of get expenses by categories "+e);
         }
-
-
 
 
     }
