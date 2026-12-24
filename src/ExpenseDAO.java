@@ -56,6 +56,21 @@ public class ExpenseDAO
         }
     }
 
+
+
+    public void categoryPrinter(List<Categories> cat)
+    {
+        //enhanced for loop version
+        //can also be applied to above function
+        for( Categories c:cat)
+        {
+            System.out.println("id->"+c.getId()+" Name->"+c.getName());
+        }
+    }
+
+
+
+
     public Boolean deleteExpense(int id)
     {
         String sql="DELETE FROM expenses WHERE id=?";
@@ -71,5 +86,28 @@ public class ExpenseDAO
             System.out.println("Error in delete Expense function"+e);
         }
         return false;
+    }
+
+
+    public List<Categories> getAllCategories() throws SQLException
+    {
+        String sql="SELECT id,name " +
+                "FROM categories " +
+                "ORDER BY id";
+        List<Categories> list=new ArrayList<>();
+
+        try(Connection con=DBConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement(sql);)
+        {
+            ResultSet rs=ps.executeQuery();
+            while(rs.next())
+            {
+               int id=rs.getInt("id");
+               String name=rs.getString("name");
+
+                list.add(new Categories(id,name));
+            }
+        }
+        return list;
     }
 }

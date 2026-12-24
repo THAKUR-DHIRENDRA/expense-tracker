@@ -24,16 +24,16 @@ public class Main
 
 
 
-        List<Expense> list;
-        try
-        {
-            list=obj.getAllExpenses();
-            obj.expensePrinter(list);
-        }
-        catch(Exception e)
-        {
-            System.out.println("error in get all expenses method"+e);
-        }
+//        List<Expense> list;
+//        try
+//        {
+//            list=obj.getAllExpenses();
+//            obj.expensePrinter(list);
+//        }
+//        catch(Exception e)
+//        {
+//            System.out.println("error in get all expenses method"+e);
+//        }
 
 
 
@@ -45,6 +45,19 @@ public class Main
 //        }
 //        else
 //            System.out.println("Error occurred while deleting expense");
+
+
+
+        try
+        {
+            List<Categories> lst= obj.getAllCategories();
+            obj.categoryPrinter(lst);
+        }
+        catch (SQLException e)
+        {
+            System.out.println("Error occurred in get all categories section"+e);
+        }
+
 
 
     }
