@@ -66,16 +66,17 @@ public class Main
                        break;
                    }
 //
-//                   case "6":
-//                   {
-//                       getAllCategories(sc,edao);
-//                       break;
-//                   }
-//                   case "7":
-//                   {
-//                       getExpensesByCategory(sc,edao);
-//                       break;
-//                   }
+                   case "6":
+                   {
+                       getAllCategories(sc,edao);
+                       break;
+                   }
+
+                   case "7":
+                   {
+                       getExpensesByCategory(sc,edao);
+                       break;
+                   }
 
                    case "8":
                    {
@@ -373,6 +374,71 @@ public class Main
 
 
 
+    public static void getAllExpenses(Scanner sc,ExpenseDAO edao) throws SQLException
+    {
+        try {
+            List<Expense> lst=edao.getAllExpenses();
+            edao.expensePrinter(lst);
+        }
+        catch(Exception e)
+        {
+            System.out.println("Error while printing expenses: "+e.getMessage());
+        }
+    }
+
+
+
+    public static void getAllCategories(Scanner sc,ExpenseDAO edao) throws SQLException
+    {
+        try {
+            List<Categories> lst=edao.getAllCategories();
+            edao.categoryPrinter(lst);
+        }
+        catch (SQLException e)
+        {
+            System.out.println("Error while printing categories: "+e.getMessage());
+        }
+    }
+
+
+
+    public static void getExpensesByCategory(Scanner sc,ExpenseDAO edao)
+    {
+        Integer categoryId=null;
+        while(true)
+        {
+            System.out.println("Enter categoryId to get expenses by category: ");
+            String input=sc.nextLine().trim();
+            if(input.isEmpty())
+                System.out.println("category id cannot be empty,enter valid category id");
+            else if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu");
+                return;
+            }
+           else
+           {
+               try
+               {
+                   categoryId=Integer.parseInt(input);
+                   List<Expense>lst= edao.getExpensesByCategory(categoryId);
+                   if(lst.isEmpty())
+                       System.out.println("NO expenses found with this category id,enter valid category id");
+                   else
+                   {
+                       edao.expensePrinter(lst);
+                       break;
+                   }
+
+               }
+               catch (IllegalArgumentException | SQLException e)
+               {
+                   System.out.println("Enter valid category id"+e.getMessage());
+               }
+           }
+
+        }
+    }
 
 
 }
