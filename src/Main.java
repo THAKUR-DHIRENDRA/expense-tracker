@@ -54,17 +54,17 @@ public class Main
                        break;
                    }
 //
-//                   case "4":
-//                   {
-//                       addCategory(sc,edao);
-//                       break;
-//                   }
+                   case "4":
+                   {
+                       addCategory(sc,edao);
+                       break;
+                   }
 //
-//                   case "5":
-//                   {
-//                       getAllExpenses(sc,edao);
-//                       break;
-//                   }
+                   case "5":
+                   {
+                       getAllExpenses(sc,edao);
+                       break;
+                   }
 //
 //                   case "6":
 //                   {
@@ -114,27 +114,81 @@ public class Main
 
 
     public static void addExpense(Scanner sc,ExpenseDAO edao) throws SQLException {
-        System.out.println("Enter amount: ");
-        BigDecimal amount=new BigDecimal(sc.nextLine().trim());
 
-        if(amount.signum()<=0)
+        BigDecimal amount=null;
+        while(true)
         {
-            throw new IllegalArgumentException("Amount must be positive");
+            System.out.println("Enter amount: ");
+            String input=sc.nextLine().trim();
+
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+
+            amount=new BigDecimal(input);
+
+            if(amount.signum()<=0)
+            {
+                throw new IllegalArgumentException("Amount must be positive");
+            }
+            break;
         }
 
-        System.out.println("Enter description: ");
-        String description=sc.nextLine();
-
-        System.out.println("Enter date in format YYYY-MM-DD :");
-        LocalDate date=LocalDate.parse(sc.nextLine().trim());
-
-        System.out.println("Enter category id: ");
-        int categoryId=Integer.parseInt(sc.nextLine().trim());
-
-        if(categoryId<=0)
+        String description = null;
+        while(true)
         {
-            throw new IllegalArgumentException("CategoryId must be positive");
+            System.out.println("Enter description: ");
+            String input=sc.nextLine();
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+
+
+            description=input;
+            break;
         }
+
+
+        LocalDate date=null;
+        while(true)
+        {
+            System.out.println("Enter date in format YYYY-MM-DD :");
+            String input=sc.nextLine().trim();
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+            date=LocalDate.parse(input);
+            break;
+
+        }
+
+        Integer categoryId=null;
+        while(true)
+        {
+            System.out.println("Enter category id: ");
+            String input=sc.nextLine().trim();
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+            categoryId=Integer.parseInt(input);
+
+            if(categoryId<=0)
+            {
+                throw new IllegalArgumentException("CategoryId must be positive");
+            }
+            break;
+        }
+
+
+
 
 
             edao.addExpense(amount,description,date,categoryId);
@@ -147,7 +201,15 @@ public class Main
     public static void deleteExpense(Scanner sc,ExpenseDAO edao)
     {
         System.out.println("Enter the id no of the expense to be deleted: ");
-        int id=Integer.parseInt(sc.nextLine().trim());
+        String input =sc.nextLine().trim();
+
+        if(input.equalsIgnoreCase("cancel"))
+        {
+            System.out.println("Operation cancelled, returning to main menu:");
+            return;
+        }
+
+        int id=Integer.parseInt(input);
         if(id<=0)
             throw new IllegalArgumentException("Id must be positive");
 
@@ -170,6 +232,13 @@ public class Main
         {
             System.out.println("Enter new amount,or press Enter to keep old amount");
             String input=sc.nextLine().trim();
+
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+
             if(input.isEmpty())
                 break;
             try
@@ -191,6 +260,13 @@ public class Main
         {
             System.out.println("Enter new Description,or press Enter to keep old description");
             String input=sc.nextLine();
+
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+
             if(input.isEmpty())
                 break;
 
@@ -206,6 +282,13 @@ public class Main
         {
             System.out.println("Enter new Date, or press Enter to keep old date:");
             String input=sc.nextLine().trim();
+
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
+
             if(input.isEmpty())
                 break;
 
@@ -227,6 +310,12 @@ public class Main
         {
             System.out.println("Enter new category id,or press Enter to keep old category id");
             String input=sc.nextLine().trim();
+
+            if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu:");
+                return;
+            }
 
             if(input.isEmpty())
                 break;
@@ -253,5 +342,37 @@ public class Main
             System.out.println("NO expense found with id:"+id+" Enter a valid expense id");
 
     }
+
+
+
+
+
+
+    public static void addCategory(Scanner sc,ExpenseDAO edao) throws SQLException {
+
+
+        while(true)
+        {
+            System.out.println("Enter name of new category:");
+            String input=sc.nextLine().trim();
+            if(input.isEmpty())
+                System.out.println("Name cannot be blank,enter valid name");
+            else if(input.equalsIgnoreCase("cancel"))
+            {
+                System.out.println("Operation cancelled, returning to main menu");
+                return;
+            }
+            else
+            {
+                edao.addCategory(input);
+                break;
+            }
+        }
+    }
+
+
+
+
+
 
 }
