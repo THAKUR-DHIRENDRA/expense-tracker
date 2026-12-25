@@ -128,13 +128,25 @@ public class Main
                 return;
             }
 
-            amount=new BigDecimal(input);
-
-            if(amount.signum()<=0)
+            if(input.isEmpty())
             {
-                throw new IllegalArgumentException("Amount must be positive");
+                System.out.println("Amount cannot be empty,enter positive amount");
+                continue;
             }
-            break;
+            try
+            {
+                BigDecimal value=new BigDecimal(input);
+                if(value.signum()<=0) {
+                    System.out.println("Amount must be positive");
+                    continue;
+                }
+                amount=value;
+                break;
+            }
+            catch (Exception e) {
+                System.out.println("Enter a valid number.");
+            }
+
         }
 
         String description = null;
@@ -147,10 +159,16 @@ public class Main
                 System.out.println("Operation cancelled, returning to main menu:");
                 return;
             }
-
-
-            description=input;
-            break;
+            if (input.isEmpty())
+            {
+                System.out.println("Description can not be empty:");
+                continue;
+            }
+            else
+            {
+                description=input;
+                break;
+            }
         }
 
 
@@ -164,9 +182,18 @@ public class Main
                 System.out.println("Operation cancelled, returning to main menu:");
                 return;
             }
-            date=LocalDate.parse(input);
-            break;
-
+            if(input.isEmpty())
+            {
+                System.out.println("Date cannot be empty:");
+                continue;
+            }
+            try
+            {
+                date=LocalDate.parse(input);
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Enter the date as YYYY-MM-DD");
+            }
         }
 
         Integer categoryId=null;
@@ -179,13 +206,23 @@ public class Main
                 System.out.println("Operation cancelled, returning to main menu:");
                 return;
             }
-            categoryId=Integer.parseInt(input);
-
-            if(categoryId<=0)
+            if(input.isEmpty())
             {
-                throw new IllegalArgumentException("CategoryId must be positive");
+                System.out.println("Category id cannot be empty:");
+                continue;
             }
-            break;
+            try {
+                categoryId=Integer.parseInt(input);
+                if(categoryId<=0)
+                {
+                    System.out.println("CategoryId must be positive");
+                    continue;
+                }
+                break;
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Enter a valid id");
+            }
         }
 
 

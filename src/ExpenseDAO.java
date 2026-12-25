@@ -187,11 +187,12 @@ public class ExpenseDAO
 
             while(rs.next())
             {
+                int id=rs.getInt("id");
                 BigDecimal amount=rs.getBigDecimal("amount");
                 String description=rs.getString("description");
                 String name=rs.getString("name");
                 LocalDate date=rs.getDate("expense_date").toLocalDate();
-                list.add(new Expense(category_id,amount,description,date,name));
+                list.add(new Expense(id,amount,description,date,name));
             }
         }
         return list;
