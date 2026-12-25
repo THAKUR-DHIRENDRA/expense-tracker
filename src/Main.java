@@ -236,7 +236,7 @@ public class Main
 
 
 
-    public static void deleteExpense(Scanner sc,ExpenseDAO edao)
+    public static void deleteExpense(Scanner sc,ExpenseDAO edao) throws SQLException
     {
         System.out.println("Enter the id no of the expense to be deleted: ");
         String input =sc.nextLine().trim();

@@ -72,7 +72,7 @@ public class ExpenseDAO
 
 
 
-    public Boolean deleteExpense(int id)
+    public Boolean deleteExpense(int id) throws SQLException
     {
         String sql="DELETE FROM expenses WHERE id=?";
         try(Connection con=DBConnection.getConnection();
@@ -82,11 +82,6 @@ public class ExpenseDAO
             int rows=ps.executeUpdate();
             return rows>0;
         }
-        catch(Exception e)
-        {
-            System.out.println("Error in delete Expense function"+e);
-        }
-        return false;
     }
 
 
