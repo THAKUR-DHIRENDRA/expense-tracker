@@ -127,25 +127,45 @@ public class ExpenseDAO
 
 
 
-    public void updateExpense(BigDecimal amount,String description,LocalDate date,int category_id,int id) throws SQLException
+    public boolean updateExpense(BigDecimal amount,String description,LocalDate date,Integer category_id,int id) throws SQLException
     {
-        String sql="UPDATE expenses SET amount=?,description=?,expense_date=?,category_id=? " +
+        String sql="UPDATE expenses SET amount=COALESCE(?,amount)," +
+                "description=COALESCE(?,description)," +
+                "expense_date=COALESCE(?,expense_date)," +
+                "category_id=COALESCE(?,category_id) " +
                 "WHERE id=?";
         try(Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql);)
         {
-            ps.setBigDecimal(1,amount);
-            ps.setString(2,description);
-            ps.setDate(3, Date.valueOf(date));
-            ps.setInt(4,category_id);
+
             ps.setInt(5,id);
 
-            ps.executeUpdate();
+            if(amount==null)
+                ps.setNull(1, Types.NUMERIC);
+            else
+                ps.setBigDecimal(1,amount);
+
+            ps.setString(2,description);
+
+            if(date==null)
+                ps.setNull(3,Types.DATE);
+            else
+                ps.setDate(3, Date.valueOf(date));
+
+            if(category_id==null)
+                ps.setNull(4, Types.INTEGER);
+            else
+                ps.setInt(4,category_id);
+
+
+            int result=ps.executeUpdate();
+            return result>0;
         }
         catch(SQLException e)
         {
             System.out.println("Error in updating expenses "+e);
         }
+        return false;
     }
 
 
